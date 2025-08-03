@@ -1,0 +1,6 @@
+# Dados do renterd (podem conter chaves privadas e informações sensíveis)
+data/
+config/renterd.yml
+
+# Logs
+*.log

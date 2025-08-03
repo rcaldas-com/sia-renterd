@@ -1,0 +1,18 @@
+services:
+  renterd:
+    build: .
+    container_name: sia_renterd
+    ports:
+      - "9980:9980"  # API/Web interface
+      - "8080:8080"  # S3 Gateway
+    volumes:
+      - ./config:/etc/renterd
+      - ../data:/var/lib/renterd
+    restart: unless-stopped
+    # Para primeira configuração:
+    # 1. docker compose run --rm renterd renterd config  
+    # 2. Edite ./config/renterd.yml e mude localhost para 0.0.0.0
+    command: renterd
+
+# Usando diretórios locais para melhor portabilidade
+# Os arquivos ficam em ./config e ./data
